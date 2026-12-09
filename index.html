@@ -248,6 +248,12 @@ a{color:inherit}
 }
 @media print{.site-header,.progress,.hero-photo,.trace,.toast,video,.menu-toggle{display:none!important}body{font-size:12pt}.projects,.contact,.toolkit{background:none;color:#000}.case-text *,.contact *{color:#000!important}}
 
+
+  .rover-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 12px;}
+  .rover-gallery figure{margin:0;min-width:0;}
+  .rover-gallery img{display:block;width:100%;height:210px;object-fit:cover;border-radius:12px;}
+  .rover-gallery figcaption{font-size:.8rem;opacity:.8;margin-top:6px;}
+  @media(max-width:650px){.rover-gallery{grid-template-columns:1fr 1fr}.rover-gallery img{height:170px}.rover-gallery figure:last-child{grid-column:1/-1}.rover-gallery figure:last-child img{height:220px}}
 </style>
   
   <script type="application/ld+json">
@@ -322,6 +328,11 @@ a{color:inherit}
                 <a href="robotic-arm-demo.mp4">Download the robotic arm demonstration</a>
               </video>
             </figure>
+          </div>
+          <div class="rover-gallery" aria-label="Robotic arm engineering photo gallery">
+            <figure><img src="IMG_9194.webp" alt="Rover robotic arm engineering photograph" loading="lazy"><figcaption>Robotic arm assembly</figcaption></figure>
+            <figure><img src="IMG_9195.webp" alt="Robotic arm motor and gripper integration" loading="lazy"><figcaption>Motor and gripper integration</figcaption></figure>
+            <figure><img src="IMG_9198.webp" alt="Close-up of robotic gripper gears and mechanism" loading="lazy"><figcaption>Gripper mechanism</figcaption></figure>
           </div>
       <div class="case-foot">
           <dl class="facts">
