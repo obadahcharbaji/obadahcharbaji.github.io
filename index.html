@@ -249,11 +249,20 @@ a{color:inherit}
 @media print{.site-header,.progress,.hero-photo,.trace,.toast,video,.menu-toggle{display:none!important}body{font-size:12pt}.projects,.contact,.toolkit{background:none;color:#000}.case-text *,.contact *{color:#000!important}}
 
 
-  .rover-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 12px;}
-  .rover-gallery figure{margin:0;min-width:0;}
-  .rover-gallery img{display:block;width:100%;height:210px;object-fit:cover;border-radius:12px;}
-  .rover-gallery figcaption{font-size:.8rem;opacity:.8;margin-top:6px;}
-  @media(max-width:650px){.rover-gallery{grid-template-columns:1fr 1fr}.rover-gallery img{height:170px}.rover-gallery figure:last-child{grid-column:1/-1}.rover-gallery figure:last-child img{height:220px}}
+  /* Full-width rover gallery: no orphaned thumbnails */
+  .rover-gallery-section{grid-column:1/-1;min-width:0;margin-top:4px;}
+  .rover-gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px;}
+  .rover-gallery-heading h4{font-size:clamp(1.15rem,2vw,1.55rem);letter-spacing:-.025em;margin:0;color:#fff;}
+  .rover-gallery-heading p{margin:5px 0 0;color:#a9bac9;font-size:.92rem;}
+  .rover-gallery-count{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#91a9bb;white-space:nowrap;}
+  .rover-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+  .rover-gallery figure{margin:0;min-width:0;position:relative;overflow:hidden;border-radius:14px;background:#162534;border:1px solid rgba(255,255,255,.09);}
+  .rover-gallery img{display:block;width:100%;height:clamp(220px,27vw,340px);object-fit:cover;transition:transform .35s ease;}
+  .rover-gallery figure:hover img{transform:scale(1.035);}
+  .rover-gallery figcaption{padding:15px 18px;color:#e7edf2;font-size:.92rem;font-weight:600;line-height:1.4;}
+  .rover-gallery figcaption span{display:block;color:#9cb0c0;font-size:.78rem;font-weight:400;margin-top:3px;}
+  @media(max-width:760px){.rover-gallery{gap:12px}.rover-gallery img{height:220px}.rover-gallery figcaption{padding:12px;font-size:.84rem}}
+  @media(max-width:600px){.rover-gallery{grid-template-columns:1fr}.rover-gallery img{height:290px}.rover-gallery-heading{align-items:start}.rover-gallery-count{display:none}}
 </style>
   
   <script type="application/ld+json">
@@ -329,11 +338,20 @@ a{color:inherit}
               </video>
             </figure>
           </div>
-          <div class="rover-gallery" aria-label="Robotic arm engineering photo gallery">
-            <figure><img src="IMG_9194.webp" alt="Rover robotic arm engineering photograph" loading="lazy"><figcaption>Robotic arm assembly</figcaption></figure>
-            <figure><img src="IMG_9195.webp" alt="Robotic arm motor and gripper integration" loading="lazy"><figcaption>Motor and gripper integration</figcaption></figure>
-            <figure><img src="IMG_9198.webp" alt="Close-up of robotic gripper gears and mechanism" loading="lazy"><figcaption>Gripper mechanism</figcaption></figure>
-          </div>
+          <section class="rover-gallery-section" aria-labelledby="rover-gallery-title">
+            <div class="rover-gallery-heading">
+              <div>
+                <h4 id="rover-gallery-title">A closer look at the hardware</h4>
+                <p>Robotic arm assembly, integration and gripper details.</p>
+              </div>
+              <span class="rover-gallery-count">Engineering gallery / 03</span>
+            </div>
+            <div class="rover-gallery" aria-label="Robotic arm engineering photo gallery">
+              <figure><img src="IMG_9194.webp" alt="Side view of the rover robotic arm with exposed electronics and wiring" loading="lazy"><figcaption>Robotic arm assembly<span>Mechanical structure and wiring</span></figcaption></figure>
+              <figure><img src="IMG_9195.webp" alt="Close-up of the robotic arm gripper mounted on the rover" loading="lazy"><figcaption>Motor and gripper integration<span>Actuation and end-effector hardware</span></figcaption></figure>
+              <figure><img src="IMG_9198.webp" alt="Close-up of the robotic gripper gear mechanism and motor" loading="lazy"><figcaption>Gripper mechanism<span>Gears and mechanical drive</span></figcaption></figure>
+            </div>
+          </section>
       <div class="case-foot">
           <dl class="facts">
               <div><dt>Team</dt><dd>Two-person controls subteam</dd></div>
